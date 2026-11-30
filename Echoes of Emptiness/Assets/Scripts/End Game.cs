@@ -1,20 +1,31 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-  //Have the player script reference this script to trigger the game over
+
 public class EndGame : MonoBehaviour
 {
-    public GameObject gameOverPanel;
-    
-    void EndGameDeathScreen()
+    public GameObject endGamePanel;
+
+    public void ShowEndGameScreen()
     {
-        Time.timeScale = 1f;
-        if (gameOverPanel != null)
-            gameOverPanel.SetActive(true);
+        Time.timeScale = 0f;
+        if (endGamePanel != null)
+            endGamePanel.SetActive(true);
     }
     
-    public void LoadFromLastSave()
+    public void RestartGame()
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void LoadMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(0);
+    }
+
+    public void QuitGame()
+    {
+        Application.Quit();
     }
 }
