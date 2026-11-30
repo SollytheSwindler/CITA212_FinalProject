@@ -4,12 +4,12 @@ public class BossController : MonoBehaviour
 {
     [SerializeField] float moveSpeed = 1f;
     [SerializeField] BossCombat bossCombat;
-    [SerializeField] GameObject player;
 
     Rigidbody2D rigidbody;
     CapsuleCollider2D capsuleCollider;
     Animator animator;
     SpriteRenderer spriteRenderer;
+    GameObject player;
 
     void Start()
     {
@@ -17,7 +17,7 @@ public class BossController : MonoBehaviour
         capsuleCollider = GetComponent<CapsuleCollider2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-        player = FindAnyObjectByType<GameObject>();
+        player = GameObject.FindWithTag("Player");
     }
 
     void Update()
@@ -42,6 +42,8 @@ public class BossController : MonoBehaviour
 
     void FacePlayer()
     {
+        if (player == null) return;
+
         bool playerToLeft = transform.position.x > player.transform.position.x;
         bool playerToRight = transform.position.x < player.transform.position.x;
         if (playerToLeft)

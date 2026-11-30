@@ -6,6 +6,9 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] GameObject attack;
     [SerializeField] Transform catalyst;
 
+    [SerializeField] GameObject ally;
+    [SerializeField] Transform defensePoint;
+
     [SerializeField] float cooldown = 1f;
     float timer;
 
@@ -30,5 +33,15 @@ public class PlayerCombat : MonoBehaviour
     {
         animator.SetBool("isAttacking", false);
         Instantiate(attack, catalyst.position, transform.rotation);
+    }
+
+    public void Deflect()
+    {
+        Instantiate(ally, defensePoint.position,transform.rotation);
+    }
+
+    public Vector2 DefensePosition()
+    {
+        return defensePoint.position;
     }
 }

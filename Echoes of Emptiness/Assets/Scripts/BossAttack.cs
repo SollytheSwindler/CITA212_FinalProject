@@ -12,12 +12,19 @@ public class BossAttack : MonoBehaviour
         rigidbody = GetComponent<Rigidbody2D>();
         boss = FindAnyObjectByType<BossController>();
         animator = GetComponent<Animator>();
-        playerInstance = FindAnyObjectByType<GameObject>();
+        playerInstance = GameObject.FindWithTag("Player");
     }
 
     void Update()
     {
-        transform.position = playerInstance.transform.position;
+        if (playerInstance  != null)
+        {
+            transform.position = playerInstance.transform.position;
+        }
+        else
+        {
+            transform.position = transform.position;
+        }
     }
 
     void Dissipate()

@@ -4,13 +4,15 @@ public class BossCombat : MonoBehaviour
 {
     [SerializeField] Animator animator;
     [SerializeField] GameObject attack;
-    [SerializeField] GameObject player;
 
     [SerializeField] float cooldown = 5f;
     float timer;
 
+    GameObject player;
+
     void Start()
     {
+        player = GameObject.FindWithTag("Player");
         timer = cooldown;
     }
 
