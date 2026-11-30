@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 62342967}
   - component: {fileID: 62342970}
   - component: {fileID: 62342969}
-  - component: {fileID: 62342968}
+  - component: {fileID: 62342971}
   m_Layer: 5
   m_Name: GameOverPanel
   m_TagString: Untagged
@@ -159,19 +159,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &62342968
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 62342966}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 871f817dca8a0514e810caa8b1d5e7a9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EndGame
-  gameOverPanel: {fileID: 0}
 --- !u!114 &62342969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210,6 +197,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 62342966}
   m_CullTransparentMesh: 1
+--- !u!114 &62342971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62342966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c5ec205eed9c5240a591b0cc1c681cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Deathscreen
+  gameOverPanel: {fileID: 62342966}
 --- !u!1 &124584984
 GameObject:
   m_ObjectHideFlags: 0
