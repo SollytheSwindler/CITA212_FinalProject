@@ -7,6 +7,8 @@ public class Health : MonoBehaviour
     [SerializeField] PlayerCombat playerCombat;
     [SerializeField] float hitStun = 0.5f;
 
+    [SerializeField] ParticleSystem deathEffect;
+
     SpriteRenderer spriteRenderer;
     float timer;
 
@@ -53,7 +55,17 @@ public class Health : MonoBehaviour
 
     void Die()
     {
+        PlayHitParticles();
         Destroy(gameObject);
+    }
+
+    void PlayHitParticles()
+    {
+        if (deathEffect != null)
+        {
+            ParticleSystem particles = Instantiate(deathEffect, transform.position, Quaternion.identity);
+            Destroy(particles, particles.main.duration);
+        }
     }
 
     public int GetHealth()
