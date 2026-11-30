@@ -248,7 +248,8 @@ MonoBehaviour:
   catalyst: {fileID: 5066870971090118153}
   ally: {fileID: 8082633053593188017, guid: db1aed59cccd8d1419cbe75cea7d9ee7, type: 3}
   defensePoint: {fileID: 8419475944367462572}
-  cooldown: 1
+  attackCooldown: 1
+  deflectCooldown: 0.5
 --- !u!114 &7988922431417669418
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262,6 +263,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   health: 100
+  isPlayer: 1
+  playerCombat: {fileID: 4718812660000408644}
 --- !u!1 &5917395352692269614
 GameObject:
   m_ObjectHideFlags: 0

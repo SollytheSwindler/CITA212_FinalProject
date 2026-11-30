@@ -15,7 +15,16 @@ public class AllyDeflect : MonoBehaviour
 
     void Update()
     {
-        transform.localScale = new Vector2(Mathf.Sign(player.transform.localScale.x), 1f);
-        transform.position = playerCombat.DefensePosition();
+        if (playerCombat.Deflected())
+        {
+            transform.localScale = new Vector2(Mathf.Sign(player.transform.localScale.x), 1f);
+            transform.position = playerCombat.DefensePosition();
+            animator.SetBool("isDefending", true);
+        }
+    }
+
+    void Dissipate()
+    {
+        Destroy(gameObject);
     }
 }
