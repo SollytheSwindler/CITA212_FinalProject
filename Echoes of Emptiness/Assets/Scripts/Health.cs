@@ -1,8 +1,11 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Health : MonoBehaviour
 {
     [SerializeField] int health = 100;
+    public bool isPlayer;
+    public Deathscreen deathscreen;
 
     void Start()
     {
@@ -30,7 +33,15 @@ public class Health : MonoBehaviour
 
     void Die()
     {
-        Destroy(gameObject);
+        if (isPlayer)
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("DeathScene");
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
     public int GetHealth()
