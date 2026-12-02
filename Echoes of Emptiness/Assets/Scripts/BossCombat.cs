@@ -4,13 +4,17 @@ public class BossCombat : MonoBehaviour
 {
     [SerializeField] Animator animator;
     [SerializeField] GameObject attack;
-    [SerializeField] GameObject player;
 
     [SerializeField] float cooldown = 5f;
     float timer;
 
+    GameObject player;
+    AudioManager audioManager;
+
     void Start()
     {
+        player = GameObject.FindWithTag("Player");
+        audioManager = FindAnyObjectByType<AudioManager>();
         timer = cooldown;
     }
 
@@ -24,9 +28,10 @@ public class BossCombat : MonoBehaviour
 
     public void Attack()
     {
-        if (timer <= 0)
+        if (timer <= 0 && player != null)
         {
             animator.SetBool("isAttacking", true);
+            audioManager.PlayBossAttackSFX();
             timer = cooldown;
         }
     }

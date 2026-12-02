@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class BossAttack : MonoBehaviour
 {
-    [SerializeField] GameObject player;
+    GameObject playerInstance;
     Rigidbody2D rigidbody;
     BossController boss;
     Animator animator;
@@ -12,17 +12,18 @@ public class BossAttack : MonoBehaviour
         rigidbody = GetComponent<Rigidbody2D>();
         boss = FindAnyObjectByType<BossController>();
         animator = GetComponent<Animator>();
+        playerInstance = GameObject.FindWithTag("Player");
     }
 
     void Update()
     {
-        if (player != null)
+        if (playerInstance  != null)
         {
-            transform.position = player.transform.position;
+            transform.position = playerInstance.transform.position;
         }
         else
         {
-            Dissipate();
+            transform.position = transform.position;
         }
     }
 

@@ -170,6 +170,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   health: 10000
+  isPlayer: 0
+  playerCombat: {fileID: 0}
+  hitStun: 0.5
+  deathEffect: {fileID: 8738551791384240280, guid: a38df540097df3e41a083e406af9ea4b, type: 3}
 --- !u!114 &1042465856911722917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,7 +188,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossController
   moveSpeed: 1
   bossCombat: {fileID: 7362648402645662571}
-  player: {fileID: 3343068225110832296, guid: d2814104ce4b1304f8b92affd14b3348, type: 3}
 --- !u!50 &1913790117211146677
 Rigidbody2D:
   serializedVersion: 5
@@ -193,14 +196,14 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1836387641453646499}
-  m_BodyType: 1
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -211,7 +214,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 1
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &7362648402645662571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226,5 +229,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossCombat
   animator: {fileID: 8149981377366632857}
   attack: {fileID: 5103738842155918992, guid: fe8c72945365dc543a69941e1d115144, type: 3}
-  player: {fileID: 3343068225110832296, guid: d2814104ce4b1304f8b92affd14b3348, type: 3}
   cooldown: 5
