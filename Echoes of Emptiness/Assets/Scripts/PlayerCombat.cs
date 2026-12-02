@@ -14,7 +14,14 @@ public class PlayerCombat : MonoBehaviour
     float attackTimer;
     float deflectTimer;
 
+    AudioManager audioManager;
+
     bool deflected = false;
+
+    void Start()
+    {
+        audioManager = FindAnyObjectByType<AudioManager>();
+    }
 
     void Update()
     {
@@ -39,6 +46,7 @@ public class PlayerCombat : MonoBehaviour
         if (attackTimer <= 0)
         {
             animator.SetBool("isAttacking", true);
+            audioManager.PlayPlayerAttackSFX();
             attackTimer = attackCooldown;
         }
     }
