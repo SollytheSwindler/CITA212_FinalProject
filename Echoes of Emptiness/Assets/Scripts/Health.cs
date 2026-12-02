@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Health : MonoBehaviour
 {
@@ -57,6 +58,16 @@ public class Health : MonoBehaviour
     {
         PlayHitParticles();
         Destroy(gameObject);
+        if (isPlayer)
+        {
+            Time.timeScale = 2f;
+            SceneManager.LoadScene("Death Message");
+        }
+        else
+        {
+            Time.timeScale = 2f;
+            SceneManager.LoadScene("End Game");
+        }
     }
 
     void PlayHitParticles()

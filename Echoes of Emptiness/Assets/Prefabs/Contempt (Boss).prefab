@@ -169,7 +169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 891230e4d5524694290ae251304efbfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  health: 10000
+  health: 500
   isPlayer: 0
   playerCombat: {fileID: 0}
   hitStun: 0.5
