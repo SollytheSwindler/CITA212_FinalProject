@@ -10,9 +10,24 @@ public class AudioManager : MonoBehaviour
 
     static AudioManager instance;
 
+    AudioSource music;
+
     void Awake()
     {
         ManageSingleton();
+    }
+
+    void Start()
+    {
+        music = GetComponent<AudioSource>();
+    }
+
+    void Update()
+    {
+        if (!music.isPlaying)
+        {
+            music.Play();
+        }
     }
 
     void ManageSingleton()
