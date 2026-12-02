@@ -11,9 +11,13 @@ public class Health : MonoBehaviour
     {
         
     }
+    [SerializeField] bool isPlayer;
+    [SerializeField] PlayerCombat playerCombat;
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (isPlayer && playerCombat.Deflected()) return;
+
         DamageDealer damageDealer = other.GetComponent<DamageDealer>();
 
         if (damageDealer != null)

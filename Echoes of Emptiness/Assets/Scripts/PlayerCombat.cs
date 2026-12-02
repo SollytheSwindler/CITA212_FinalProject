@@ -6,23 +6,40 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] GameObject attack;
     [SerializeField] Transform catalyst;
 
-    [SerializeField] float cooldown = 1f;
-    float timer;
+    [SerializeField] GameObject ally;
+    [SerializeField] Transform defensePoint;
+
+    [SerializeField] float attackCooldown = 1f;
+    [SerializeField] float deflectCooldown = 0.5f;
+    float attackTimer;
+    float deflectTimer;
+
+    bool deflected = false;
 
     void Update()
     {
-        if (timer > 0)
+        if (attackTimer > 0)
         {
-            timer -= Time.deltaTime;
+            attackTimer -= Time.deltaTime;
+        }
+
+
+        if (deflectTimer > 0)
+        {
+            deflectTimer -= Time.deltaTime;
+        }
+        else
+        {
+            deflected = false;
         }
     }
 
     public void Attack()
     {
-        if (timer <= 0)
+        if (attackTimer <= 0)
         {
             animator.SetBool("isAttacking", true);
-            timer = cooldown;
+            attackTimer = attackCooldown;
         }
     }
 
@@ -30,5 +47,25 @@ public class PlayerCombat : MonoBehaviour
     {
         animator.SetBool("isAttacking", false);
         Instantiate(attack, catalyst.position, transform.rotation);
+    }
+
+    public void Deflect()
+    {
+        if (deflectTimer <= 0)
+        {
+            Instantiate(ally, defensePoint.position, transform.rotation);
+            deflectTimer = deflectCooldown;
+            deflected = true;
+        }
+    }
+
+    public Vector2 DefensePosition()
+    {
+        return defensePoint.position;
+    }
+
+    public bool Deflected()
+    {
+        return deflected;
     }
 }

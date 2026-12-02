@@ -54,4 +54,9 @@ public class PlayerController : MonoBehaviour
     {
         playerCombat.Attack();
     }
+
+    void OnDeflect(InputValue value)
+    {
+        playerCombat.Deflect();
+    }
 }
