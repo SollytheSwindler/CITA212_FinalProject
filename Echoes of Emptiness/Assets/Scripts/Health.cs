@@ -36,7 +36,7 @@ public class Health : MonoBehaviour
         if (isPlayer)
         {
             Time.timeScale = 1f;
-            SceneManager.LoadScene("DeathScene");
+            SceneManager.LoadScene("Death Message");
         }
         else
         {
