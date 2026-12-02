@@ -1,8 +1,16 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Health : MonoBehaviour
 {
     [SerializeField] int health = 100;
+    public bool isPlayer;
+    public Deathscreen deathscreen;
+
+    void Start()
+    {
+        
+    }
     [SerializeField] bool isPlayer;
     [SerializeField] PlayerCombat playerCombat;
     [SerializeField] float hitStun = 0.5f;
@@ -55,6 +63,15 @@ public class Health : MonoBehaviour
 
     void Die()
     {
+        if (isPlayer)
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("Death Message");
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
         PlayHitParticles();
         Destroy(gameObject);
     }
