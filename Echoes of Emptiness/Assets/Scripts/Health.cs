@@ -13,6 +13,30 @@ public class Health : MonoBehaviour
     }
     [SerializeField] bool isPlayer;
     [SerializeField] PlayerCombat playerCombat;
+    [SerializeField] float hitStun = 0.5f;
+
+    [SerializeField] ParticleSystem deathEffect;
+
+    SpriteRenderer spriteRenderer;
+    float timer;
+
+    void Start()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer.color = Color.white;
+    }
+
+    void Update()
+    {
+        if (timer > 0)
+        {
+            timer -= Time.deltaTime;
+        }
+        else
+        {
+            spriteRenderer.color = Color.white;
+        }
+    }
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -29,6 +53,8 @@ public class Health : MonoBehaviour
     void TakeDamage(int damage)
     {
         health -= damage;
+        timer = hitStun;
+        spriteRenderer.color = Color.red;
         if (health <= 0)
         {
             Die();
@@ -45,6 +71,17 @@ public class Health : MonoBehaviour
         else
         {
             Destroy(gameObject);
+        }
+        PlayHitParticles();
+        Destroy(gameObject);
+    }
+
+    void PlayHitParticles()
+    {
+        if (deathEffect != null)
+        {
+            ParticleSystem particles = Instantiate(deathEffect, transform.position, Quaternion.identity);
+            Destroy(particles, particles.main.duration);
         }
     }
 

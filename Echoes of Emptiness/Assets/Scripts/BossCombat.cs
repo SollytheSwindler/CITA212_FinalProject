@@ -9,10 +9,12 @@ public class BossCombat : MonoBehaviour
     float timer;
 
     GameObject player;
+    AudioManager audioManager;
 
     void Start()
     {
         player = GameObject.FindWithTag("Player");
+        audioManager = FindAnyObjectByType<AudioManager>();
         timer = cooldown;
     }
 
@@ -29,6 +31,7 @@ public class BossCombat : MonoBehaviour
         if (timer <= 0 && player != null)
         {
             animator.SetBool("isAttacking", true);
+            audioManager.PlayBossAttackSFX();
             timer = cooldown;
         }
     }

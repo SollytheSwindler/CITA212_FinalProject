@@ -265,6 +265,8 @@ MonoBehaviour:
   health: 100
   isPlayer: 1
   playerCombat: {fileID: 4718812660000408644}
+  hitStun: 0.5
+  deathEffect: {fileID: 8738551791384240280, guid: a38df540097df3e41a083e406af9ea4b, type: 3}
 --- !u!1 &5917395352692269614
 GameObject:
   m_ObjectHideFlags: 0
