@@ -13,10 +13,13 @@ public class Health : MonoBehaviour
     SpriteRenderer spriteRenderer;
     float timer;
 
+    AudioSource music;
+
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer.color = Color.white;
+        music = FindAnyObjectByType<AudioSource>();
     }
 
     void Update()
@@ -58,6 +61,7 @@ public class Health : MonoBehaviour
     {
         PlayHitParticles();
         Destroy(gameObject);
+        music.Stop();
         if (isPlayer)
         {
             Time.timeScale = 2f;
