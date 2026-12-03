@@ -4,21 +4,14 @@ using UnityEngine.SceneManagement;
 public class Health : MonoBehaviour
 {
     [SerializeField] int health = 100;
-    public bool isPlayer;
-    public Deathscreen deathscreen;
-
-    void Start()
-    {
-        
-    }
     [SerializeField] bool isPlayer;
     [SerializeField] PlayerCombat playerCombat;
     [SerializeField] float hitStun = 0.5f;
-
     [SerializeField] ParticleSystem deathEffect;
 
     SpriteRenderer spriteRenderer;
     float timer;
+    public Deathscreen deathscreen;
 
     void Start()
     {
