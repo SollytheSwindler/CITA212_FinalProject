@@ -7,11 +7,11 @@ public class Health : MonoBehaviour
     [SerializeField] bool isPlayer;
     [SerializeField] PlayerCombat playerCombat;
     [SerializeField] float hitStun = 0.5f;
-
     [SerializeField] ParticleSystem deathEffect;
 
     SpriteRenderer spriteRenderer;
     float timer;
+    public Deathscreen deathscreen;
 
     AudioSource music;
 
@@ -59,6 +59,15 @@ public class Health : MonoBehaviour
 
     void Die()
     {
+        if (isPlayer)
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("Death Message");
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
         PlayHitParticles();
         Destroy(gameObject);
         music.Stop();
