@@ -1,4 +1,6 @@
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
@@ -24,9 +26,14 @@ public class AudioManager : MonoBehaviour
 
     void Update()
     {
-        if (!music.isPlaying)
+        string currentScene = SceneManager.GetActiveScene().name;
+        if (!music.isPlaying && currentScene == "Boss Arena")
         {
             music.Play();
+        }
+        else if (currentScene != "Boss Arena")
+        {
+            music.Stop();
         }
     }
 
