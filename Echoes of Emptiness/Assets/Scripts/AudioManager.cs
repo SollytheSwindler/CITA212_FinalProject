@@ -1,4 +1,6 @@
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
@@ -10,9 +12,29 @@ public class AudioManager : MonoBehaviour
 
     static AudioManager instance;
 
+    AudioSource music;
+
     void Awake()
     {
         ManageSingleton();
+    }
+
+    void Start()
+    {
+        music = GetComponent<AudioSource>();
+    }
+
+    void Update()
+    {
+        string currentScene = SceneManager.GetActiveScene().name;
+        if (!music.isPlaying && currentScene == "Boss Arena")
+        {
+            music.Play();
+        }
+        else if (currentScene != "Boss Arena")
+        {
+            music.Stop();
+        }
     }
 
     void ManageSingleton()

@@ -169,11 +169,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 891230e4d5524694290ae251304efbfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  health: 10000
+  health: 500
   isPlayer: 0
   playerCombat: {fileID: 0}
   hitStun: 0.5
   deathEffect: {fileID: 8738551791384240280, guid: a38df540097df3e41a083e406af9ea4b, type: 3}
+  music: {fileID: 7289054272684507683, guid: 09d97b72beba004449c7d443347121f0, type: 3}
 --- !u!114 &1042465856911722917
 MonoBehaviour:
   m_ObjectHideFlags: 0
