@@ -21,7 +21,7 @@ public class Deathscreen : MonoBehaviour
     public void LoadFromLastSave()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Boss Arena");
+        SceneManager.LoadScene("Portal Room");
     }
 
     public void LoadMainMenu()
