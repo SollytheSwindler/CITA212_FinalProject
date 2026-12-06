@@ -15,7 +15,7 @@ public class EndGame : MonoBehaviour
     public void RestartGame()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Boss Arena");
+        SceneManager.LoadScene("Portal Room");
     }
 
     public void LoadMainMenu()
